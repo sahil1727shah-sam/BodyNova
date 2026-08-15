@@ -1,0 +1,112 @@
+{% extends "base.html" %}
+{% block title %}Weekly Plan{% endblock %}
+
+{% block hero %}
+<div class="hero">
+  <div class="hero-content">
+    <div class="hero-sub">Planet Fitness · Pure Vegetarian · 60% Cardio / 40% Strength</div>
+    <h1>Complete Fitness &amp; Wellness Guide</h1>
+    <p>Weight Loss · Full Body Cardio · Strength · Military · Yoga · Diet · Supplements</p>
+    <div class="ratio-bar">
+      <div class="cardio-bar"></div>
+      <div class="strength-bar"></div>
+    </div>
+    <div class="ratio-labels">
+      <span class="lbl-cardio">● 60% Cardio</span>
+      <span class="lbl-strength">● 40% Strength</span>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block content %}
+<div class="section-title">
+  <h2>🗓 7-Day Training Roadmap</h2>
+  <p>Full plan with cardio and strength blocks every day. Click a day to expand.</p>
+</div>
+
+<!-- Split Visual -->
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:20px;">
+  <div class="card" style="border-color:#00C89633;background:#00C89611;">
+    <div style="font-size:26px;font-weight:800;color:var(--accent);">60%</div>
+    <div style="font-weight:700;color:var(--accent);">Full Body Cardio</div>
+    <div class="text-muted text-sm mt-4">Treadmill · Cycling · Rowing · Stair Climber · Elliptical</div>
+  </div>
+  <div class="card" style="border-color:#7C3AED33;background:#7C3AED11;">
+    <div style="font-size:26px;font-weight:800;color:var(--a2);">40%</div>
+    <div style="font-weight:700;color:var(--a2);">Strength Training</div>
+    <div class="text-muted text-sm mt-4">Lower Body · Upper Body · Core · Military Circuit</div>
+  </div>
+</div>
+
+<!-- Day Cards -->
+{% set days = [
+  ("Monday",    "Lower Body + Cardio",           "#00C896", 45, 30,
+   ["Incline Walk 20 min · 3.5 mph · 12%", "Cycling HIIT 15 min · L12/L6 intervals", "Jump Rope 10 min · 30 sec on/off"],
+   ["Leg Press Machine · 4×12", "Sumo Squats DB · 3×15", "Hip Abductor Machine · 3×15", "Cable Glute Kickbacks · 3×15 each"]),
+  ("Tuesday",   "Full Body Cardio Blast",         "#EF4444", 55, 20,
+   ["Treadmill Intervals 20 min · 1 min run/walk", "Rowing Machine 15 min · 22 SPM", "Stair Climber 10 min · Level 8", "Elliptical 10 min · Level 4"],
+   ["Lat Pulldown · 3×12", "Seated Cable Row · 3×12", "Plank · 3×45 sec", "Ab Crunch Machine · 3×20"]),
+  ("Wednesday", "Active Recovery + Yoga",         "#F59E0B",  20,  0,
+   ["Light Incline Walk 20 min · 3 mph · 5% incline"],
+   ["Full Yoga Flow 30 min", "Pelvic Tilts · 3×15", "Bridge Pose · 3×12", "Cat-Cow + Child's Pose + Pigeon"]),
+  ("Thursday",  "Upper Body + Cardio",            "#7C3AED", 45, 30,
+   ["Cycling Steady 20 min · Level 8 · 75 RPM", "Incline Walk 15 min · 4 mph · 10%", "Elliptical 10 min · Level 6"],
+   ["Chest Press Machine · 4×12", "Shoulder Press Machine · 3×12", "Tricep Pushdown · 3×15", "Arnold Press DB · 3×12"]),
+  ("Friday",    "HIIT Cardio + Core",             "#EF4444", 50, 25,
+   ["Rowing Machine 15 min · 24 SPM", "Stair Climber 15 min · Level 10", "Jump Rope 10 min", "Incline Run 10 min · 5.5 mph · 6%"],
+   ["Pec Deck Fly · 3×15", "Cable Bicep Curls · 3×12", "Russian Twists · 3×20", "Leg Raises · 3×15"]),
+  ("Saturday",  "Military Calisthenics + Cardio", "#F59E0B", 30, 45,
+   ["Incline Walk 20 min · 4 mph · 10% warm-up", "Jumping Jacks 3×30 between circuits"],
+   ["Squats · 3×30", "Reverse Lunges · 3×20 each", "Incline Push-ups · 3×15", "Lat Pulldown · 3×12", "Burpees · 3×12", "Mountain Climbers · 3×30 sec", "Sit-ups · 3×25", "Plank · 3×60 sec"]),
+  ("Sunday",    "Rest + Deep Yoga",               "#8B949E",  0,  0,
+   ["Complete rest or 15 min gentle walk outdoors"],
+   ["Deep Yoga Flow 30 min", "Butterfly Pose · 60 sec", "Supine Twist · 30 sec each", "Legs-Up-Wall · 3 min", "Savasana · 5 min"])
+] %}
+
+<div class="day-grid">
+  {% for day, focus, color, cm, sm, cardio, strength in days %}
+  <button class="day-card" data-color="{{ color }}">
+    <div class="day-name" style="color:{{ color }};">{{ day }}</div>
+    <div class="day-focus">{{ focus }}</div>
+    <div class="day-badges">
+      {% if cm > 0 %}<span class="day-badge" style="background:{{ color }}22;color:{{ color }};">🏃 {{ cm }}m</span>{% endif %}
+      {% if sm > 0 %}<span class="day-badge" style="background:#7C3AED22;color:#7C3AED;">💪 {{ sm }}m</span>{% endif %}
+    </div>
+  </button>
+  {% endfor %}
+</div>
+
+<!-- Day Detail Panels -->
+{% for day, focus, color, cm, sm, cardio, strength in days %}
+<div class="day-detail" style="display:none;">
+  <div class="card card-accent" style="border-color:{{ color }}44;">
+    <div style="font-weight:800;font-size:18px;color:{{ color }};margin-bottom:16px;">{{ day }} — {{ focus }}</div>
+
+    <div style="font-size:12px;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:1px;margin-bottom:8px;">🏃 Cardio Block</div>
+    {% for ex in cardio %}
+    <div class="step-item mb-8" style="background:#00C89611;border-radius:10px;padding:9px 14px;">
+      <div class="step-num" style="background:#00C89633;color:var(--accent);">{{ loop.index }}</div>
+      <div class="step-text">{{ ex }}</div>
+    </div>
+    {% endfor %}
+
+    <div style="font-size:12px;font-weight:700;color:var(--a2);text-transform:uppercase;letter-spacing:1px;margin:16px 0 8px;">💪 Strength Block</div>
+    {% for ex in strength %}
+    <div class="step-item mb-8" style="background:#7C3AED11;border-radius:10px;padding:9px 14px;">
+      <div class="step-num" style="background:#7C3AED33;color:var(--a2);">{{ loop.index }}</div>
+      <div class="step-text">{{ ex }}</div>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+{% endfor %}
+
+<!-- Stats -->
+<div class="stats-row">
+  <div class="stat-box"><div class="stat-value" style="color:var(--accent);">5</div><div class="stat-label">Training Days</div></div>
+  <div class="stat-box"><div class="stat-value" style="color:var(--muted);">2</div><div class="stat-label">Rest / Yoga</div></div>
+  <div class="stat-box"><div class="stat-value" style="color:var(--a3);">~550</div><div class="stat-label">Avg Cal Burn</div></div>
+  <div class="stat-box"><div class="stat-value" style="color:var(--red);">1–1.5<span style="font-size:12px;">lbs</span></div><div class="stat-label">Weekly Goal</div></div>
+</div>
+{% endblock %}

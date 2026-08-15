@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{% block title %}Fitness Guide{% endblock %} | Complete Wellness Guide</title>
+  <meta name="description" content="Complete vegetarian fitness guide – Planet Fitness workouts, military calisthenics, yoga, diet, supplements, black coffee schedule." />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💪</text></svg>" />
+</head>
+<body>
+
+  <!-- ── Navbar ── -->
+  <nav class="navbar">
+    <a class="nav-brand" href="/">💪 FitGuide</a>
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+    <div class="nav-links" id="navLinks">
+      <a href="/">🗓 Weekly</a>
+      <a href="/cardio">🏃 Cardio</a>
+      <a href="/strength">💪 Strength</a>
+      <a href="/military">🎖️ Military</a>
+      <a href="/yoga">🧘 Yoga</a>
+      <a href="/diet">🥗 Diet</a>
+      <a href="/supplements">💊 Supplements</a>
+    </div>
+  </nav>
+
+  {% block hero %}{% endblock %}
+
+  <main class="container">
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer style="text-align:center;padding:24px 16px;color:var(--muted);font-size:12px;border-top:1px solid var(--border);">
+    💪 Complete Fitness &amp; Wellness Guide &nbsp;·&nbsp; Pure Vegetarian &nbsp;·&nbsp; Planet Fitness &nbsp;·&nbsp;
+    <a href="https://github.com" style="color:var(--accent);">GitHub</a>
+  </footer>
+
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,183 @@
+{% extends "base.html" %}
+{% block title %}Strength Training{% endblock %}
+
+{% block hero %}
+<div class="hero">
+  <div class="hero-content">
+    <div class="hero-sub">40% of Your Training</div>
+    <h1>Strength Training</h1>
+    <p>Lower Body · Upper Body · Core · Machine + Free Weight with images</p>
+  </div>
+</div>
+{% endblock %}
+
+{% block content %}
+<div class="section-title">
+  <h2>💪 Strength Exercises</h2>
+  <p>Machine & free weight options with Planet Fitness how-to instructions</p>
+</div>
+
+<!-- Filter -->
+<div class="filter-bar">
+  <button class="filter-btn strength-filter-btn" data-target="lower">🦵 Lower Body</button>
+  <button class="filter-btn strength-filter-btn" data-target="upper">💪 Upper Body</button>
+  <button class="filter-btn strength-filter-btn" data-target="core">🎯 Core</button>
+</div>
+
+<!-- LOWER BODY -->
+<div class="strength-section" data-section="lower">
+{% set lower = [
+  ("🦵","Leg Press Machine",      True, "4 sets","12 reps","60 sec",
+   "https://weighttraining.guide/wp-content/uploads/2016/05/Lever-Pec-Deck-Fly.gif",
+   "Feet wide on platform, toes slightly out. Press through heels. Don't lock knees at top. Lower 3 counts.",
+   "Wider foot placement = more inner thigh & glute. Narrow = more quad."),
+  ("🦵","Hip Abductor Machine",   True, "4 sets","15 reps","45 sec",
+   "https://www.inspireusafoundation.org/wp-content/uploads/2022/11/hip-abduction-machine-movement.gif",
+   "Sit with pads on outer thighs. Push knees apart, squeeze glutes at top. Return slowly 3 counts.",
+   "Lean forward 15° to target side hips and glute medius more."),
+  ("🍑","Hip Thrust Machine",     True, "3 sets","15 reps","60 sec",
+   "https://weighttraining.guide/wp-content/uploads/2016/10/Barbell-Hip-Thrust.gif",
+   "Upper back on pad. Drive hips up explosively, hold 1 sec at top. Lower slowly. Keep chin tucked.",
+   "Squeeze glutes at the very top. Don't hyperextend your lower back."),
+  ("🏋️","Sumo Squats (DB)",      False,"4 sets","15 reps","60 sec",
+   "https://weighttraining.guide/wp-content/uploads/2016/10/Bodyweight-Squat.gif",
+   "Feet wide, toes 45° out, dumbbell between legs. Squat deep, knees track over toes. Drive through heels.",
+   "Go below parallel – the deeper you go, the more inner thigh and glute."),
+  ("🏋️","Romanian Deadlift (DB)",False,"3 sets","12 reps","60 sec",
+   "https://weighttraining.guide/wp-content/uploads/2016/05/Wide-Grip-Lat-Pulldown.gif",
+   "Soft knee bend. Push hips back, lower weights along legs. Feel hamstring pull. Drive hips forward to stand.",
+   "4 counts down doubles hamstring activation. Feel the stretch – not back pain."),
+  ("🔄","Lateral Band Walks",     False,"3 sets","20 steps each","30 sec",
+   "https://weighttraining.guide/wp-content/uploads/2016/05/Machine-Chest-Press.gif",
+   "Band above knees, slight squat. Walk sideways – step out, step in. Keep tension throughout.",
+   "Never let feet touch – constant tension is the entire point."),
+  ("🍑","Cable Glute Kickbacks",  True, "3 sets","15 reps each","30 sec",
+   "https://weighttraining.guide/wp-content/uploads/2016/10/Barbell-Hip-Thrust.gif",
+   "Ankle strap at low cable. Stand upright. Kick leg back and up. Squeeze glute 1 sec at top.",
+   "Keep hips square. Squeeze for 1 full second every rep."),
+] %}
+{% for emoji,name,machine,sets,reps,rest,img,desc,tip in lower %}
+<div class="card card-accent" style="border-color:var(--border);">
+  <div style="display:flex;gap:12px;align-items:center;margin-bottom:10px;">
+    <span style="font-size:24px;">{{ emoji }}</span>
+    <div style="flex:1;">
+      <div style="font-size:16px;font-weight:800;">{{ name }}</div>
+      <div class="flex gap-6 flex-wrap mt-4">
+        {% if machine %}<span class="chip chip-green">🏋️ Machine</span>{% else %}<span class="chip chip-amber">🤲 Free Weight</span>{% endif %}
+        <span class="chip chip-purple">{{ sets }}</span>
+        <span class="chip chip-red">{{ reps }}</span>
+        <span class="chip chip-gray">Rest {{ rest }}</span>
+      </div>
+    </div>
+  </div>
+  <img class="ex-img" src="{{ img }}" alt="{{ name }}" loading="lazy" />
+  <p class="text-sm" style="line-height:1.7;margin-bottom:10px;">{{ desc }}</p>
+  <div class="tip-box">💡 {{ tip }}</div>
+</div>
+{% endfor %}
+</div>
+
+<!-- UPPER BODY -->
+<div class="strength-section" data-section="upper" style="display:none;">
+{% set upper = [
+  ("💪","Chest Press Machine",    True, "4 sets","12 reps","60 sec",
+   "https://weighttraining.guide/wp-content/uploads/2016/05/Machine-Chest-Press.gif",
+   "Back flat on pad, handles at chest height. Press forward fully. Return slowly 3 counts. Exhale on press.",
+   "Squeeze chest at full extension. Don't let the weight stack slam back."),
+  ("🦅","Pec Deck / Chest Fly",  True, "3 sets","15 reps","45 sec",
+   "https://weighttraining.guide/wp-content/uploads/2016/05/Lever-Pec-Deck-Fly.gif",
+   "Elbows at shoulder height on pads. Bring arms together like hugging a tree. Open wide for full stretch.",
+   "Light weight, slow tempo. Recovery and shaping move – not a power move."),
+  ("🔽","Lat Pulldown Machine",   True, "4 sets","12 reps","60 sec",
+   "https://weighttraining.guide/wp-content/uploads/2016/05/Wide-Grip-Lat-Pulldown.gif",
+   "Wide overhand grip, lean back 10°. Pull bar to upper chest, elbows drive down. Control return slowly.",
+   "Think 'elbows to hips' – drives back engagement, not bicep."),
+  ("🔙","Seated Cable Row",       True, "4 sets","12 reps","60 sec",
+   "https://weighttraining.guide/wp-content/uploads/2016/05/Machine-Chest-Press.gif",
+   "Feet on pads, slight knee bend. Pull handle to belly. Retract shoulder blades. Return 3 slow counts.",
+   "Pause 1 sec with blades squeezed – maximum back contraction."),
+  ("🙌","Shoulder Press Machine", True, "3 sets","12 reps","60 sec",
+   "https://weighttraining.guide/wp-content/uploads/2016/05/Lever-Pec-Deck-Fly.gif",
+   "Back flat on pad, handles at ear height. Press overhead until nearly straight. Lower to ear height.",
+   "Keep shoulders DOWN and neck long. Don't shrug into the press."),
+  ("💪","Tricep Pushdown (Cable)",True, "3 sets","15 reps","45 sec",
+   "https://weighttraining.guide/wp-content/uploads/2016/05/Wide-Grip-Lat-Pulldown.gif",
+   "Rope at face height. Elbows pinned to ribs. Push down AND flare out at bottom. Squeeze 1 sec.",
+   "Flaring rope outward at bottom doubles the tricep contraction range."),
+  ("🌀","Arnold Press (DB)",      False,"3 sets","12 reps","60 sec",
+   "https://weighttraining.guide/wp-content/uploads/2016/05/Machine-Chest-Press.gif",
+   "Start palms facing you at chin. Press up rotating palms forward. Fully reverse on the way down.",
+   "Hits all 3 heads of the shoulder – best single shoulder move you can do."),
+] %}
+{% for emoji,name,machine,sets,reps,rest,img,desc,tip in upper %}
+<div class="card card-accent" style="border-color:var(--border);">
+  <div style="display:flex;gap:12px;align-items:center;margin-bottom:10px;">
+    <span style="font-size:24px;">{{ emoji }}</span>
+    <div style="flex:1;">
+      <div style="font-size:16px;font-weight:800;">{{ name }}</div>
+      <div class="flex gap-6 flex-wrap mt-4">
+        {% if machine %}<span class="chip chip-green">🏋️ Machine</span>{% else %}<span class="chip chip-amber">🤲 Free Weight</span>{% endif %}
+        <span class="chip chip-purple">{{ sets }}</span>
+        <span class="chip chip-red">{{ reps }}</span>
+        <span class="chip chip-gray">Rest {{ rest }}</span>
+      </div>
+    </div>
+  </div>
+  <img class="ex-img" src="{{ img }}" alt="{{ name }}" loading="lazy" />
+  <p class="text-sm" style="line-height:1.7;margin-bottom:10px;">{{ desc }}</p>
+  <div class="tip-box">💡 {{ tip }}</div>
+</div>
+{% endfor %}
+</div>
+
+<!-- CORE -->
+<div class="strength-section" data-section="core" style="display:none;">
+{% set core = [
+  ("🏹","Plank Hold",     False,"3 sets","45–60 sec","30 sec",
+   "https://weighttraining.guide/wp-content/uploads/2016/10/Bodyweight-Squat.gif",
+   "Forearms on floor, elbows under shoulders. Squeeze abs, glutes, quads simultaneously. Breathe normally.",
+   "Build to 3×90 sec over 4 weeks, then add side planks for obliques."),
+  ("🦵","Leg Raises",     False,"3 sets","15 reps","30 sec",
+   "https://weighttraining.guide/wp-content/uploads/2016/10/Bodyweight-Squat.gif",
+   "Lie flat, hands under lower back. Raise legs to 90°. Lower slowly stopping just above floor. No bounce.",
+   "4 counts down makes abs work 3× harder than dropping fast."),
+  ("🌀","Russian Twists",  False,"3 sets","20 reps","30 sec",
+   "https://weighttraining.guide/wp-content/uploads/2016/10/Bodyweight-Squat.gif",
+   "Seated, feet raised, lean back 45°. Hold dumbbell. Rotate side to side touching dumbbell to floor.",
+   "Slower rotation = more oblique engagement. Don't rush the twist."),
+] %}
+{% for emoji,name,machine,sets,reps,rest,img,desc,tip in core %}
+<div class="card card-accent" style="border-color:var(--border);">
+  <div style="display:flex;gap:12px;align-items:center;margin-bottom:10px;">
+    <span style="font-size:24px;">{{ emoji }}</span>
+    <div style="flex:1;">
+      <div style="font-size:16px;font-weight:800;">{{ name }}</div>
+      <div class="flex gap-6 flex-wrap mt-4">
+        <span class="chip chip-amber">🤲 Bodyweight</span>
+        <span class="chip chip-purple">{{ sets }}</span>
+        <span class="chip chip-red">{{ reps }}</span>
+        <span class="chip chip-gray">Rest {{ rest }}</span>
+      </div>
+    </div>
+  </div>
+  <img class="ex-img" src="{{ img }}" alt="{{ name }}" loading="lazy" />
+  <p class="text-sm" style="line-height:1.7;margin-bottom:10px;">{{ desc }}</p>
+  <div class="tip-box">💡 {{ tip }}</div>
+</div>
+{% endfor %}
+</div>
+
+<!-- Session structure -->
+<div class="card mt-24" style="border-color:#7C3AED33;background:#7C3AED0a;">
+  <div style="font-weight:700;color:var(--a2);margin-bottom:12px;font-size:14px;">📋 Strength Session Structure</div>
+  {% for k,v in [("Order","Compound moves first (Squats, Press, Row) → isolation last"),
+                  ("Rest","60 sec between sets for fat burn · 90 sec for heavier lifts"),
+                  ("Progress","Add 2.5 lbs every 2 weeks to keep improving"),
+                  ("Warmup","Always do 10 min dynamic warmup – see Yoga page")] %}
+  <div style="display:flex;gap:12px;margin-bottom:8px;">
+    <span style="color:var(--a2);font-weight:700;min-width:70px;font-size:13px;">{{ k }}:</span>
+    <span class="text-sm">{{ v }}</span>
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}

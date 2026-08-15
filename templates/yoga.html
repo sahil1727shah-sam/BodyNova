@@ -1,0 +1,103 @@
+{% extends "base.html" %}
+{% block title %}Yoga & Warmup{% endblock %}
+{% block hero %}
+<div class="hero">
+  <div class="hero-content">
+    <div class="hero-sub">Wednesday & Sunday · Before Every Session</div>
+    <h1>🧘 Yoga & Warmup</h1>
+    <p>Pelvic floor · Flexibility · Recovery · 10-min dynamic warmup</p>
+  </div>
+</div>
+{% endblock %}
+
+{% block content %}
+<div class="section-title">
+  <h2>🔥 Dynamic Warmup</h2>
+  <p>Do this 10-minute warmup before EVERY workout session</p>
+</div>
+{% for name,reps,desc in [
+  ("March in Place","2 min","High knees, swing arms. Gets heart rate up gently without joint stress."),
+  ("Arm Circles","30 sec each way","Big circles forward then backward. Loosens shoulders for upper body day."),
+  ("Hip Circles","10 each direction","Hands on hips, big slow rotations. Lubricates hip joints before lower body work."),
+  ("Leg Swings","10 each leg","Hold wall for balance. Forward/back then side-to-side. Dynamic hip opener."),
+  ("Bodyweight Squats","15 slow reps","Slow and controlled. Warms knees, hips, activates glutes before loading."),
+  ("Ankle Rolls","10 each ankle","Circles both directions. Prevents ankle injury especially before cardio."),
+] %}
+<div class="warmup-item">
+  <div class="warmup-num">{{ loop.index }}</div>
+  <div>
+    <div class="bold">{{ name }} <span style="color:var(--accent);">– {{ reps }}</span></div>
+    <div class="text-sm text-muted mt-4">{{ desc }}</div>
+  </div>
+</div>
+{% endfor %}
+
+<div class="section-title mt-24">
+  <h2>🧘 Yoga & Pelvic Floor Exercises</h2>
+  <p>Wednesday & Sunday · Also great before bed for sleep quality</p>
+</div>
+
+{% for emoji,name,reps,img,target,desc in [
+  ("🐱","Cat-Cow Stretch","10 cycles",
+   "https://weighttraining.guide/wp-content/uploads/2016/10/Bodyweight-Squat.gif",
+   "Spine & Pelvic",
+   "On all fours. Arch spine up (cat) then drop belly down (cow). Inhale cow, exhale cat. Synced breathing throughout."),
+  ("🔄","Pelvic Tilts","3 × 15 reps",
+   "https://weighttraining.guide/wp-content/uploads/2016/10/Barbell-Hip-Thrust.gif",
+   "Pelvic Floor Core",
+   "Lie on back, knees bent. Flatten lower back into floor by tightening abs. Hold 3 sec, release. Breathe normally."),
+  ("🌉","Bridge Pose","3 × 12 reps",
+   "https://weighttraining.guide/wp-content/uploads/2016/10/Barbell-Hip-Thrust.gif",
+   "Glutes & Pelvic",
+   "Lie on back, feet flat. Press hips up. Squeeze glutes. Hold 2 sec at top. Lower slowly 3 counts."),
+  ("🦋","Butterfly Pose","Hold 60 sec",
+   "https://weighttraining.guide/wp-content/uploads/2016/10/Bodyweight-Squat.gif",
+   "Inner Thighs & Hips",
+   "Soles of feet together, knees drop to sides. Gently press knees down. Sit tall. Deep slow breathing throughout."),
+  ("🕊️","Pigeon Pose","45 sec each side",
+   "https://weighttraining.guide/wp-content/uploads/2016/10/Bodyweight-Squat.gif",
+   "Hip Flexors & Glutes",
+   "From plank, bring one knee to same wrist. Extend opposite leg back flat. Sink hips to floor. Breathe deeply."),
+  ("🌀","Supine Twist","30 sec each side",
+   "https://weighttraining.guide/wp-content/uploads/2016/10/Bodyweight-Squat.gif",
+   "Spine & Pelvic Release",
+   "Lie on back. Pull knee to chest, cross over body. Extend arm out. Look away from knee. Breathe deeply."),
+  ("👶","Happy Baby","Hold 45 sec",
+   "https://weighttraining.guide/wp-content/uploads/2016/10/Barbell-Hip-Thrust.gif",
+   "Pelvic Floor & Groin",
+   "Lie on back. Grab outer feet, knees toward armpits. Rock gently side to side. Full release."),
+  ("🙏","Child's Pose","Hold 60 sec",
+   "https://weighttraining.guide/wp-content/uploads/2016/10/Bodyweight-Squat.gif",
+   "Back Recovery",
+   "Kneel, sit on heels, arms extended forward. Breathe into lower back and hips. Full surrender."),
+  ("🦵","Legs-Up-Wall","Hold 2–3 min",
+   "https://weighttraining.guide/wp-content/uploads/2016/10/Barbell-Hip-Thrust.gif",
+   "Circulation & Recovery",
+   "Sit sideways to wall, swing legs up. Back flat, arms relaxed. Deep slow breathing. Best post-workout pose."),
+] %}
+<div class="card mb-16">
+  <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;margin-bottom:10px;align-items:center;">
+    <div style="display:flex;align-items:center;gap:10px;">
+      <span style="font-size:22px;">{{ emoji }}</span>
+      <div style="font-weight:700;font-size:15px;">{{ name }}</div>
+    </div>
+    <div class="flex gap-8">
+      <span class="chip chip-purple">{{ reps }}</span>
+      <span class="chip chip-amber">{{ target }}</span>
+    </div>
+  </div>
+  <img class="ex-img" src="{{ img }}" alt="{{ name }}" loading="lazy" />
+  <p class="text-sm" style="line-height:1.6;">{{ desc }}</p>
+</div>
+{% endfor %}
+
+<div class="card mt-8" style="border-color:#7C3AED44;background:#7C3AED09;">
+  <div style="font-weight:700;color:var(--a2);margin-bottom:10px;font-size:14px;">🌟 Pelvic Floor Tips</div>
+  <div class="text-sm" style="line-height:1.9;">
+    • Kegel exercises: squeeze 10 sec, release 10 sec × 15 reps – do anywhere, anytime<br>
+    • Wednesday &amp; Sunday are dedicated yoga/pelvic floor days<br>
+    • Deep belly breathing during yoga naturally activates pelvic floor muscles<br>
+    • Yoga before bed improves sleep quality AND overnight muscle recovery
+  </div>
+</div>
+{% endblock %}

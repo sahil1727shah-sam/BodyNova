@@ -1,0 +1,152 @@
+{% extends "base.html" %}
+{% block title %}Military Calisthenics{% endblock %}
+
+{% block hero %}
+<div class="hero">
+  <div class="hero-content">
+    <div class="hero-sub">Saturday Circuit · No Equipment</div>
+    <h1>🎖️ Military Calisthenics</h1>
+    <p>Full circuit merged into your plan · Safe push-up & pull-up alternatives</p>
+  </div>
+</div>
+{% endblock %}
+
+{% block content %}
+<div class="section-title">
+  <h2>🎖️ Military Circuit</h2>
+  <p>9 exercises · 3 progressive levels · Every Saturday at Planet Fitness</p>
+</div>
+
+<!-- Alternatives callout -->
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:22px;">
+  <div class="card" style="border-color:#7C3AED44;background:#7C3AED0a;">
+    <div style="font-weight:700;color:var(--a2);font-size:13px;margin-bottom:6px;">❌ Push-ups → ✅ Alternative</div>
+    <div class="text-sm">Incline Push-ups on gym bench. Same muscles, fraction of bodyweight load. Progress to floor over 6 weeks.</div>
+  </div>
+  <div class="card" style="border-color:#7C3AED44;background:#7C3AED0a;">
+    <div style="font-weight:700;color:var(--a2);font-size:13px;margin-bottom:6px;">❌ Pull-ups → ✅ Alternative</div>
+    <div class="text-sm">Lat Pulldown Machine. Builds identical back & bicep muscles. Graduate to assisted → full pull-ups over time.</div>
+  </div>
+</div>
+
+<!-- Exercises -->
+{% set exercises = [
+  ("🦵","Bodyweight Squats",           "Legs & Glutes",           "#00C896","3 sets","30 reps","30 sec",None,
+   "https://weighttraining.guide/wp-content/uploads/2016/10/Bodyweight-Squat.gif",
+   "Feet shoulder-width, toes slightly out. Sit back and down. Thighs parallel or below. Drive through heels. Chest tall.",
+   "Add 2-sec pause at bottom for double glute activation.",
+   "US Army PT standard. Builds lower body endurance for long operations."),
+  ("🚶","Reverse Lunges",               "Thighs & Balance",        "#00C896","3 sets","20 reps each","30 sec",None,
+   "https://weighttraining.guide/wp-content/uploads/2016/10/Bodyweight-Squat.gif",
+   "Step one foot back, lower back knee toward floor. Front knee stays over ankle. Drive front heel to return.",
+   "Easier on knees than forward lunges – perfect for building safely.",
+   "Core military lower body drill for single-leg stability on uneven terrain."),
+  ("📐","Incline Push-ups (Bench)",     "Chest · Shoulders · Triceps","#7C3AED","3 sets","15 reps","45 sec","✅ Push-up Alternative",
+   "https://weighttraining.guide/wp-content/uploads/2016/05/Machine-Chest-Press.gif",
+   "Hands on bench shoulder-width. Body straight head to heels. Lower chest to bench slowly. Press back up fully.",
+   "Higher surface = easier. Progress: bench → step → floor over 6 weeks.",
+   "Military standard is floor push-ups. This builds identical muscles as you progress safely."),
+  ("🔽","Lat Pulldown (Pull-up Alt)",   "Back & Biceps",           "#7C3AED","3 sets","12 reps","60 sec","✅ Pull-up Alternative",
+   "https://weighttraining.guide/wp-content/uploads/2016/05/Wide-Grip-Lat-Pulldown.gif",
+   "Wide overhand grip at Planet Fitness machine. Pull bar to upper chest leading with elbows. Control return.",
+   "Add 5 lbs every 2 weeks. Lats will eventually handle full pull-ups.",
+   "Pull-ups are the #1 military upper body test. Machine builds identical muscles progressively."),
+  ("💥","Burpees",                      "Full Body HIIT",          "#EF4444","3 sets","12 reps","60 sec",None,
+   "https://weighttraining.guide/wp-content/uploads/2016/10/Bodyweight-Squat.gif",
+   "Stand → squat hands to floor → jump feet to plank → lower chest → press up → jump feet to hands → explode up. 1 rep.",
+   "Skip the push-up portion if needed – still burns massive calories.",
+   "King of military conditioning. 12 burpees = 60 sec of intense full-body cardio."),
+  ("🏔️","Mountain Climbers",            "Core & Cardio",           "#EF4444","3 sets","30 sec max","30 sec",None,
+   "https://weighttraining.guide/wp-content/uploads/2016/10/Bodyweight-Squat.gif",
+   "High plank, hands under shoulders. Drive one knee to chest, immediately switch legs. Keep hips level. Fast feet.",
+   "Slow = core focus. Fast = cardio blast. Mix both in different sets.",
+   "Used in every military PT circuit worldwide. Builds core endurance for combat readiness."),
+  ("🎯","Sit-ups",                      "Core & Hip Flexors",      "#F59E0B","3 sets","25 reps","30 sec",None,
+   "https://weighttraining.guide/wp-content/uploads/2016/10/Bodyweight-Squat.gif",
+   "Lie on back, knees bent, feet flat. Hands lightly behind head. Curl all the way up, elbows toward knees. Lower slowly.",
+   "Full sit-up hits hip flexors too – builds functional core the military demands.",
+   "US Army APFT standard. Required in all military fitness tests globally."),
+  ("🏹","Plank Hold",                   "Core & Shoulders",        "#F59E0B","3 sets","60 sec","30 sec",None,
+   "https://weighttraining.guide/wp-content/uploads/2016/10/Bodyweight-Squat.gif",
+   "Forearms on floor, elbows under shoulders. Squeeze abs, glutes, quads. Straight line head to heels. Breathe normally.",
+   "Build to 3×90 sec over 4 weeks then progress to side planks.",
+   "Core military benchmark. Protects spine under heavy loads – body armor, rucksack."),
+  ("⭐","Jumping Jacks",                "Warm-up / Active Rest",   "#00C896","3 sets","30 reps","15 sec",None,
+   "https://weighttraining.guide/wp-content/uploads/2016/10/Bodyweight-Squat.gif",
+   "Feet together, arms at sides. Jump feet wide while raising arms overhead. Jump back. Rhythmic and continuous.",
+   "Use as active rest between exercises – keeps heart rate elevated.",
+   "Classic military warm-up drill worldwide. Full body warm-up in under 2 min."),
+] %}
+
+{% for emoji,name,tag,color,sets,reps,rest,alt,img,desc,tip,mil in exercises %}
+<div class="card card-accent mb-16" style="border-color:{{ color }}33;">
+  <div style="display:flex;gap:12px;align-items:center;margin-bottom:10px;">
+    <span style="font-size:24px;">{{ emoji }}</span>
+    <div style="flex:1;">
+      <div style="font-size:16px;font-weight:800;">{{ name }}</div>
+      <div class="flex gap-6 flex-wrap mt-4">
+        <span class="chip" style="background:{{ color }}22;color:{{ color }};">{{ tag }}</span>
+        <span class="chip chip-purple">{{ sets }}</span>
+        <span class="chip chip-red">{{ reps }}</span>
+        <span class="chip chip-gray">Rest {{ rest }}</span>
+        {% if alt %}<span class="chip chip-purple">{{ alt }}</span>{% endif %}
+      </div>
+    </div>
+  </div>
+  <img class="ex-img" src="{{ img }}" alt="{{ name }}" loading="lazy" />
+  <p class="text-sm" style="line-height:1.7;margin-bottom:10px;">{{ desc }}</p>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+    <div class="tip-box">💡 {{ tip }}</div>
+    <div class="mil-box">🎖️ {{ mil }}</div>
+  </div>
+</div>
+{% endfor %}
+
+<!-- Progressive Levels -->
+<div class="section-title mt-24">
+  <h2>📈 Progressive Levels</h2>
+  <p>Build up week by week – don't skip ahead</p>
+</div>
+
+{% set levels = [
+  ("Week 1–2","Foundation","#00C896","2 rounds","60 sec rest",
+   "Focus on form. Never rush. Learn the movement patterns first.",
+   ["Jumping Jacks 30","Squats 20","Reverse Lunges 10 each","Incline Push-ups 10","Sit-ups 15","Mountain Climbers 20 sec","Plank 30 sec"]),
+  ("Week 3–4","Building","#F59E0B","3 rounds","45 sec rest",
+   "Increase reps. Add Burpees. Reduce rest. Breathing hard is the goal.",
+   ["Jumping Jacks 30","Squats 25","Reverse Lunges 15 each","Incline Push-ups 12","Lat Pulldown 3×12","Burpees 8","Sit-ups 20","Mountain Climbers 30 sec","Plank 45 sec"]),
+  ("Week 5–8","Military Standard","#EF4444","4 rounds","30 sec rest",
+   "Full circuit at pace. Progress to floor push-ups if able.",
+   ["Jumping Jacks 30","Squats 30","Reverse Lunges 20 each","Incline/Floor Push-ups 15","Assisted Pull-up or Lat Pulldown","Burpees 12","Sit-ups 25","Mountain Climbers 30 sec","Plank 60 sec"]),
+] %}
+
+{% for week,label,color,rounds,rest,note,exs in levels %}
+<div class="level-card mb-16" style="border-color:{{ color }}44;">
+  <div class="level-header">
+    <div class="level-name" style="color:{{ color }};">{{ week }} · {{ label }}</div>
+    <div class="flex gap-8">
+      <span class="chip" style="background:{{ color }}22;color:{{ color }};">{{ rounds }}</span>
+      <span class="chip chip-gray">{{ rest }}</span>
+    </div>
+  </div>
+  <div class="level-note" style="background:{{ color }}11;border:1px solid {{ color }}33;color:{{ color }};">📌 {{ note }}</div>
+  {% for ex in exs %}
+  <div class="level-ex">
+    <div class="step-num" style="background:{{ color }}22;color:{{ color }};width:18px;height:18px;font-size:10px;">{{ loop.index }}</div>
+    {{ ex }}
+  </div>
+  {% endfor %}
+</div>
+{% endfor %}
+
+<!-- Integration -->
+<div class="card mt-8" style="border-color:#00C89633;background:#00C89609;">
+  <div style="font-weight:700;color:var(--accent);margin-bottom:8px;font-size:14px;">🗓 How Military Fits Your Weekly Plan</div>
+  <div class="text-sm" style="line-height:1.9;">
+    • <strong style="color:var(--accent);">Saturday</strong> = Military Circuit day in Planet Fitness functional zone<br>
+    • Pair with 20 min Incline Walk warm-up before the circuit<br>
+    • Different muscle stimulus from machines → breaks plateaus<br>
+    • As you get stronger, add 10 min military finisher after any gym day
+  </div>
+</div>
+{% endblock %}

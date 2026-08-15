@@ -1,0 +1,148 @@
+{% extends "base.html" %}
+{% block title %}Full Body Cardio{% endblock %}
+
+{% block hero %}
+<div class="hero">
+  <div class="hero-content">
+    <div class="hero-sub">60% of Your Training</div>
+    <h1>Full Body Cardio</h1>
+    <p>6 machines · Planet Fitness settings · Sets, reps & heart rate zones</p>
+  </div>
+</div>
+{% endblock %}
+
+{% block content %}
+<div class="section-title">
+  <h2>🏃 Cardio Workouts</h2>
+  <p>Always do cardio FIRST, then strength. Cardio depletes glycogen so strength burns pure fat.</p>
+</div>
+
+<div class="why-box mb-16">
+  <strong>Order tip:</strong> Cardio → Strength is the fat-burning sequence. Never reverse it.
+</div>
+
+{% set cardio_list = [
+  ("🚶", "Incline Treadmill Walk",    "Fat Burn Zone",    "#00C896",
+   "https://weighttraining.guide/wp-content/uploads/2016/10/Bodyweight-Squat.gif",
+   "1 session", "30–45 min", "3.5–4.0 mph · 10–15% incline", "250–400 kcal", "60–70% HR",
+   ["Set incline 10%, speed 3.5 mph first",
+    "Don't hold rails – burns 20% more calories",
+    "Lean slightly forward from ankles only",
+    "Pump arms naturally for extra burn",
+    "Add 1% incline every week to progress"],
+   "The #1 fat-burn cardio. Longer moderate sessions oxidize more fat than short intense bursts."),
+
+  ("🏃", "Incline Run / Intervals",   "HIIT Cardio",      "#EF4444",
+   "https://www.inspireusafoundation.org/wp-content/uploads/2022/11/hip-abduction-machine-movement.gif",
+   "8–10 rounds", "2 min run / 1 min walk", "Run: 5.5–6.5 mph · 5–8% | Walk: 3.0 mph flat", "300–450 kcal", "75–85% HR",
+   ["Warm up 3 min at 3.5 mph flat",
+    "Set 5.5 mph · 5% incline – run 2 min",
+    "Drop to 3.0 mph flat – walk 1 min",
+    "Repeat 8–10 rounds",
+    "Cool down 3 min walk + stretch"],
+   "Intervals burn 2× more fat than steady jogging. The rest periods are part of the work."),
+
+  ("🚴", "Stationary Cycling HIIT",   "Peak Burn",        "#7C3AED",
+   "https://weighttraining.guide/wp-content/uploads/2016/05/Machine-Chest-Press.gif",
+   "8–10 rounds", "1 min hard / 2 min easy", "Hard: Level 12 · 90 RPM | Easy: Level 6 · 70 RPM", "200–350 kcal", "80–90% HR",
+   ["Adjust seat – knee slightly bent at bottom",
+    "Warm up 5 min at Level 5",
+    "Sprint 1 min Level 12 at 90 RPM",
+    "Recover 2 min Level 6 at 70 RPM",
+    "Cool down 5 min at Level 3"],
+   "Push through heel of foot – engages glutes more than toes."),
+
+  ("🚣", "Rowing Machine",            "Full Body Cardio", "#F59E0B",
+   "https://weighttraining.guide/wp-content/uploads/2016/05/Wide-Grip-Lat-Pulldown.gif",
+   "3–4 rounds", "5 min row / 1 min rest", "Resistance: Level 5–7 · 22–26 SPM", "250–400 kcal", "70–80% HR",
+   ["Strap feet in · overhand grip on handle",
+    "Drive with LEGS first – push through heels",
+    "Lean back slightly as handle passes knees",
+    "Pull handle to lower chest / belly",
+    "Return: arms → lean forward → legs"],
+   "60% of power comes from legs. Don't just pull with arms."),
+
+  ("🪜", "Stair Climber",             "Glute + Cardio",   "#EF4444",
+   "https://weighttraining.guide/wp-content/uploads/2016/10/Barbell-Hip-Thrust.gif",
+   "1 session", "15–25 min", "Level 6–10 · stand upright", "200–350 kcal", "65–80% HR",
+   ["Start Level 6 for 3 min warm-up",
+    "Stand upright – don't rest arms on rails",
+    "Full steps (not tiny half-steps) for glutes",
+    "Increase to Level 8–10 after warm-up",
+    "Try 2 steps at a time for extra glute work"],
+   "Not holding rails burns 30% more calories and forces core engagement."),
+
+  ("⭕", "Elliptical Full Body",       "Low-Impact Burn",  "#00C896",
+   "https://weighttraining.guide/wp-content/uploads/2016/05/Lever-Pec-Deck-Fly.gif",
+   "1 session", "20–30 min", "Level 5–8 · use arm handles · 18–22 SPM", "180–300 kcal", "60–75% HR",
+   ["Hold moving handles – push AND pull equally",
+    "Keep chest up, don't hunch forward",
+    "Increase resistance by Level 2 every 5 min",
+    "Try reverse stride 5 min – hits glutes harder",
+    "Cool down 3 min at Level 3"],
+   "Reverse direction (backward pedaling) dramatically increases glute and hamstring activation.")
+] %}
+
+{% for emoji, name, category, color, img, sets, reps, settings, cal, zone, steps, tip in cardio_list %}
+<div class="card card-accent mb-16" style="border-color:{{ color }}33;">
+  <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:8px;margin-bottom:12px;">
+    <div style="display:flex;align-items:center;gap:10px;">
+      <span style="font-size:26px;">{{ emoji }}</span>
+      <div>
+        <div style="font-size:17px;font-weight:800;">{{ name }}</div>
+        <span class="chip" style="background:{{ color }}22;color:{{ color }};">{{ category }}</span>
+      </div>
+    </div>
+    <div style="text-align:right;">
+      <div style="font-size:12px;font-weight:700;color:{{ color }};">{{ zone }}</div>
+      <div class="text-muted text-sm">~{{ cal }}</div>
+    </div>
+  </div>
+
+  <img class="ex-img" src="{{ img }}" alt="{{ name }}" loading="lazy" />
+
+  <div class="info-grid">
+    <div class="info-box" style="background:{{ color }}11;border:1px solid {{ color }}33;">
+      <div class="info-label" style="color:{{ color }};">Sets</div>
+      <div class="info-value">{{ sets }}</div>
+    </div>
+    <div class="info-box" style="background:{{ color }}11;border:1px solid {{ color }}33;">
+      <div class="info-label" style="color:{{ color }};">Duration / Reps</div>
+      <div class="info-value">{{ reps }}</div>
+    </div>
+    <div class="info-box" style="background:{{ color }}11;border:1px solid {{ color }}33;">
+      <div class="info-label" style="color:{{ color }};">Settings</div>
+      <div class="info-value">{{ settings }}</div>
+    </div>
+  </div>
+
+  <div style="font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin:12px 0 8px;">Step-by-Step</div>
+  <div class="steps">
+    {% for step in steps %}
+    <div class="step-item">
+      <div class="step-num" style="background:{{ color }}22;color:{{ color }};">{{ loop.index }}</div>
+      <div class="step-text">{{ step }}</div>
+    </div>
+    {% endfor %}
+  </div>
+  <div class="tip-box mt-12">💡 {{ tip }}</div>
+</div>
+{% endfor %}
+
+<!-- Heart Rate Zones -->
+<div class="card mt-24">
+  <div style="font-size:15px;font-weight:700;margin-bottom:14px;">❤️ Heart Rate Zones for Fat Loss</div>
+  {% for zone, pct, color, action in [
+    ("Fat Burn",  "60–70% HR", "#F59E0B", "Incline Walk, Elliptical – sustained fat oxidation"),
+    ("Cardio",    "70–80% HR", "#EF4444", "Treadmill Run, Cycling – endurance + fat burn"),
+    ("Peak HIIT", "80–90% HR", "#7C3AED", "Sprints, Jump Rope – maximum afterburn (EPOC)")
+  ] %}
+  <div style="display:flex;gap:12px;align-items:center;margin-bottom:12px;flex-wrap:wrap;">
+    <div style="width:10px;height:10px;background:{{ color }};border-radius:50%;flex-shrink:0;"></div>
+    <div style="min-width:80px;font-size:14px;font-weight:700;color:{{ color }};">{{ zone }}</div>
+    <div style="font-size:14px;font-weight:600;min-width:90px;">{{ pct }}</div>
+    <div class="text-muted text-sm">→ {{ action }}</div>
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}

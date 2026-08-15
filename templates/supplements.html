@@ -1,0 +1,275 @@
+{% extends "base.html" %}
+{% block title %}Supplements{% endblock %}
+{% block hero %}
+<div class="hero">
+  <div class="hero-content">
+    <div class="hero-sub">Updated Stack · L-Citrulline · Creatine · Organized by Timing</div>
+    <h1>💊 Supplements Guide</h1>
+    <p>10 supplements · Priority tiers · Brands at Walmart & Indian Grocery</p>
+  </div>
+</div>
+{% endblock %}
+
+{% block content %}
+<div class="section-title">
+  <h2>💊 Your Complete Supplement Stack</h2>
+  <p>Organized by when to take them. Start with Week 1 essentials only.</p>
+</div>
+
+<!-- Daily Schedule pinned -->
+<div class="card mb-24">
+  <div style="font-weight:800;font-size:15px;margin-bottom:14px;">📋 Daily Supplement Schedule at a Glance</div>
+  {% for time,color,items in [
+    ("☕ With Morning Coffee (6 AM)","#C47B2B","Vitamin D3+K2 · B-Complex · Vitamin C · Ashwagandha · Biotin"),
+    ("⚡ Pre-Workout (6:30 AM)","#EF4444","L-Citrulline Malate 6–8g  ·  Creatine 5g"),
+    ("🍽 With Lunch","#00C896","Omega-3 Algae 1000–2000 mg"),
+    ("🍽 With Dinner","#F59E0B","Zinc Picolinate 25–30 mg"),
+    ("🌙 Before Bed (9:30 PM)","#7C3AED","Magnesium Glycinate 300–400 mg"),
+  ] %}
+  <div class="schedule-row mb-8" style="background:{{ color }}11;border:1px solid {{ color }}33;">
+    <div class="schedule-time" style="color:{{ color }};">{{ time }}</div>
+    <div class="schedule-items">{{ items }}</div>
+  </div>
+  {% endfor %}
+  <div class="text-sm italic text-muted" style="margin-top:8px;padding-top:10px;border-top:1px solid var(--border);">
+    💡 Start with D3, B-Complex and Magnesium in Week 1. Add one supplement per week after that.
+  </div>
+</div>
+
+<!-- Filter bar -->
+<div class="filter-bar">
+  <button class="filter-btn supp-filter-btn active" data-tier="all">All</button>
+  <button class="filter-btn supp-filter-btn" data-tier="pre">⚡ Pre-Workout</button>
+  <button class="filter-btn supp-filter-btn" data-tier="morning">🌅 Morning</button>
+  <button class="filter-btn supp-filter-btn" data-tier="meal">🍽 With Meals</button>
+  <button class="filter-btn supp-filter-btn" data-tier="bed">🌙 Before Bed</button>
+</div>
+
+<!-- PRE-WORKOUT -->
+<div class="supp-tier" data-tier="pre">
+  <div class="tier-divider" style="color:var(--red);">
+    <div class="divider-line" style="background:var(--red);"></div>
+    ⚡ Pre-Workout · 30–45 min before gym
+    <div class="divider-line" style="background:var(--red);"></div>
+  </div>
+  {% for name,priority,dose,when,skin,t,e,perf,benefit,why,brand,caution in [
+    ("L-Citrulline Malate 🆕","🔥 High Priority","6–8g powder","30–45 min before workout",
+     False,False,True,True,
+     "Boosts nitric oxide → widens blood vessels → better blood flow to muscles during cardio & strength. Reduces fatigue, improves endurance. Vegetarians especially benefit – lower natural nitric oxide without red meat.",
+     "Your heavy cardio plan (cycling, incline, rowing, stair climber) + lower body strength = perfect match.",
+     "Nutricost Citrulline Malate (Walmart/Amazon) · NOW Sports",
+     "Check with doctor if on blood pressure meds – lowers BP slightly."),
+    ("Creatine Monohydrate 🆕","✅ Recommended","3–5g daily","Any time – consistency matters",
+     False,False,True,True,
+     "Increases ATP energy → more reps, more power, faster recovery. Most researched sports supplement ever. Preserves muscle during calorie deficit.",
+     "Your 40% strength block (squats, leg press, chest press, military circuit) directly benefits.",
+     "Optimum Nutrition Micronized Creatine (Walmart / Sam's Club)",
+     "Drink extra water – creatine pulls water into muscles."),
+  ] %}
+  <div class="card card-accent mb-16" style="border-color:#EF444433;">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+      <div>
+        <div style="font-weight:800;font-size:15px;">{{ name }}</div>
+        <div style="font-size:11px;color:var(--red);font-weight:700;margin-top:3px;">{{ priority }}</div>
+      </div>
+      <div class="flex gap-6 flex-wrap">
+        {% if skin %}<span class="chip chip-amber">✨ Skin</span>{% endif %}
+        {% if t %}<span class="chip chip-red">⚡ Testosterone</span>{% endif %}
+        {% if e %}<span class="chip chip-green">🔋 Energy</span>{% endif %}
+        {% if perf %}<span class="chip chip-purple">🏋️ Performance</span>{% endif %}
+      </div>
+    </div>
+    <p class="text-sm" style="line-height:1.7;margin-bottom:10px;">{{ benefit }}</p>
+    <div class="why-box mb-8">🎯 Why for your plan: {{ why }}</div>
+    <div class="dose-grid">
+      <div class="dose-box"><div class="dose-label">Dose</div><div class="dose-value" style="color:var(--red);">{{ dose }}</div></div>
+      <div class="dose-box"><div class="dose-label">When</div><div class="dose-value" style="color:var(--red);">{{ when }}</div></div>
+    </div>
+    <div class="text-sm mt-8" style="color:var(--a3);">🛒 {{ brand }}</div>
+    <div class="text-sm mt-4" style="color:var(--red);">⚠️ {{ caution }}</div>
+  </div>
+  {% endfor %}
+</div>
+
+<!-- MORNING -->
+<div class="supp-tier" data-tier="morning">
+  <div class="tier-divider" style="color:var(--a3);">
+    <div class="divider-line" style="background:var(--a3);"></div>
+    🌅 Morning Stack · with breakfast or morning coffee
+    <div class="divider-line" style="background:var(--a3);"></div>
+  </div>
+  {% for name,priority,dose,when,skin,t,e,perf,benefit,why,brand,caution in [
+    ("Vitamin D3 + K2","🔥 High Priority","5000 IU D3 + 100 mcg K2","Morning with food (fat-soluble)",
+     True,True,True,False,
+     "Directly boosts testosterone. Bone density for heavy lifting. Immune health. Most people especially indoors are deficient.",
+     "D3 deficiency = low testosterone, low energy. K2 sends calcium to bones not arteries.",
+     "Sports Research D3+K2 (Walmart) · NatureWise",
+     "Take with a meal containing fat for proper absorption."),
+    ("B-Complex (Methylated B12)","🔥 High Priority","1 capsule – look for methylcobalamin B12","Morning with food",
+     True,False,True,False,
+     "Converts food into cellular energy. B12 is critical for vegetarians – almost zero in plant foods. Supports mood, nerve health, red blood cells.",
+     "Low B12 causes fatigue, brain fog, muscle weakness – kills workout quality. Pure vegetarian = high risk.",
+     "Garden of Life B-Complex (Whole Foods/Walmart) · Thorne",
+     "Urine turns bright yellow – normal, just B2 (riboflavin) being excreted."),
+    ("Ashwagandha KSM-66","🔥 High Priority","300–600 mg KSM-66 extract","Morning OR before bed",
+     False,True,True,True,
+     "Clinically proven to raise testosterone 15–20%, lower cortisol, improve sleep and endurance. KSM-66 is the only form with real clinical trials.",
+     "Busy schedule = chronic stress = high cortisol = belly fat storage. Ashwagandha breaks this cycle directly.",
+     "Jarrow Formulas KSM-66 · NutraCost (Walmart/Amazon)",
+     "Avoid if pregnant or on thyroid medication."),
+    ("Vitamin C","✅ Recommended","500–1000 mg","Morning with breakfast",
+     True,False,True,False,
+     "Collagen production (skin + joints), immune boost, dramatically improves absorption of plant-based iron from dal and spinach.",
+     "Non-heme iron from vegetarian food absorbs poorly without Vitamin C. Taking together triples iron uptake.",
+     "Nature's Bounty Vitamin C (Walmart/Aldi) – very affordable",
+     "Over 2000 mg/day can cause digestive upset. Stick to 1000 mg max."),
+    ("Biotin","⚡ Optional","5000 mcg","Morning",
+     True,False,False,False,
+     "Hair thickness, skin health, nail strength. Supports fat and carbohydrate metabolism.",
+     "Nice-to-have for appearance goals. No direct impact on fitness, fat loss, or testosterone.",
+     "Nature's Bounty Biotin (Walmart/Aldi) – very affordable",
+     "Can interfere with thyroid lab tests – tell your doctor before bloodwork."),
+  ] %}
+  <div class="card card-accent mb-16" style="border-color:#F59E0B33;">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+      <div>
+        <div style="font-weight:800;font-size:15px;">{{ name }}</div>
+        <div style="font-size:11px;color:var(--a3);font-weight:700;margin-top:3px;">{{ priority }}</div>
+      </div>
+      <div class="flex gap-6 flex-wrap">
+        {% if skin %}<span class="chip chip-amber">✨ Skin</span>{% endif %}
+        {% if t %}<span class="chip chip-red">⚡ Testosterone</span>{% endif %}
+        {% if e %}<span class="chip chip-green">🔋 Energy</span>{% endif %}
+        {% if perf %}<span class="chip chip-purple">🏋️ Performance</span>{% endif %}
+      </div>
+    </div>
+    <p class="text-sm" style="line-height:1.7;margin-bottom:10px;">{{ benefit }}</p>
+    <div class="why-box mb-8">🎯 Why for your plan: {{ why }}</div>
+    <div class="dose-grid">
+      <div class="dose-box"><div class="dose-label">Dose</div><div class="dose-value" style="color:var(--a3);">{{ dose }}</div></div>
+      <div class="dose-box"><div class="dose-label">When</div><div class="dose-value" style="color:var(--a3);">{{ when }}</div></div>
+    </div>
+    <div class="text-sm mt-8" style="color:var(--a3);">🛒 {{ brand }}</div>
+    <div class="text-sm mt-4" style="color:var(--red);">⚠️ {{ caution }}</div>
+  </div>
+  {% endfor %}
+</div>
+
+<!-- WITH MEALS -->
+<div class="supp-tier" data-tier="meal">
+  <div class="tier-divider" style="color:var(--accent);">
+    <div class="divider-line" style="background:var(--accent);"></div>
+    🍽 With Meals
+    <div class="divider-line" style="background:var(--accent);"></div>
+  </div>
+  {% for name,priority,dose,when,skin,t,e,perf,benefit,why,brand,caution in [
+    ("Omega-3 Algae-based","🔥 High Priority","1000–2000 mg DHA+EPA","With any meal (fat-soluble)",
+     True,False,True,False,
+     "Reduces workout inflammation, protects joints, supports heart health (critical for heavy cardio), improves brain focus during long work days.",
+     "Algae-based = same DHA/EPA as fish oil, 100% vegetarian. Reduces post-workout soreness by up to 30%.",
+     "Nordic Naturals Algae Omega · Ovega-3 (Walmart/Whole Foods)",
+     "Mild blood-thinning effect. Space away from surgery."),
+    ("Zinc Picolinate","✅ Recommended","25–30 mg picolinate form","With dinner (not empty stomach)",
+     True,True,False,False,
+     "Testosterone production, immune function, skin repair. Vegetarian diets are naturally zinc-low due to phytates in grains and legumes blocking absorption.",
+     "Your main proteins (chickpeas, lentils) contain phytates that reduce zinc absorption. Supplement covers the gap.",
+     "Nature's Bounty Zinc · Thorne Zinc Picolinate (Walmart)",
+     "Don't exceed 40 mg/day. Always take with food – causes nausea on empty stomach."),
+  ] %}
+  <div class="card card-accent mb-16" style="border-color:#00C89633;">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+      <div>
+        <div style="font-weight:800;font-size:15px;">{{ name }}</div>
+        <div style="font-size:11px;color:var(--accent);font-weight:700;margin-top:3px;">{{ priority }}</div>
+      </div>
+      <div class="flex gap-6 flex-wrap">
+        {% if skin %}<span class="chip chip-amber">✨ Skin</span>{% endif %}
+        {% if t %}<span class="chip chip-red">⚡ Testosterone</span>{% endif %}
+        {% if e %}<span class="chip chip-green">🔋 Energy</span>{% endif %}
+        {% if perf %}<span class="chip chip-purple">🏋️ Performance</span>{% endif %}
+      </div>
+    </div>
+    <p class="text-sm" style="line-height:1.7;margin-bottom:10px;">{{ benefit }}</p>
+    <div class="why-box mb-8">🎯 Why for your plan: {{ why }}</div>
+    <div class="dose-grid">
+      <div class="dose-box"><div class="dose-label">Dose</div><div class="dose-value" style="color:var(--accent);">{{ dose }}</div></div>
+      <div class="dose-box"><div class="dose-label">When</div><div class="dose-value" style="color:var(--accent);">{{ when }}</div></div>
+    </div>
+    <div class="text-sm mt-8" style="color:var(--a3);">🛒 {{ brand }}</div>
+    <div class="text-sm mt-4" style="color:var(--red);">⚠️ {{ caution }}</div>
+  </div>
+  {% endfor %}
+</div>
+
+<!-- BEFORE BED -->
+<div class="supp-tier" data-tier="bed">
+  <div class="tier-divider" style="color:var(--a2);">
+    <div class="divider-line" style="background:var(--a2);"></div>
+    🌙 Before Bed · 30 min before sleep
+    <div class="divider-line" style="background:var(--a2);"></div>
+  </div>
+  <div class="card card-accent mb-16" style="border-color:#7C3AED33;">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+      <div>
+        <div style="font-weight:800;font-size:15px;">Magnesium Glycinate</div>
+        <div style="font-size:11px;color:var(--a2);font-weight:700;margin-top:3px;">🔥 High Priority</div>
+      </div>
+      <div class="flex gap-6 flex-wrap">
+        <span class="chip chip-red">⚡ Testosterone</span>
+        <span class="chip chip-green">🔋 Energy</span>
+      </div>
+    </div>
+    <p class="text-sm" style="line-height:1.7;margin-bottom:10px;">Deepens sleep quality, accelerates overnight muscle repair, reduces soreness, lowers cortisol, prevents cramps. Most people are chronically deficient. Glycinate form absorbs best and is gentlest on stomach.</p>
+    <div class="why-box mb-8">🎯 Why for your plan: 80% of muscle recovery happens during deep sleep. Magnesium makes that sleep deeper and more restorative.</div>
+    <div class="dose-grid">
+      <div class="dose-box"><div class="dose-label">Dose</div><div class="dose-value" style="color:var(--a2);">300–400 mg glycinate</div></div>
+      <div class="dose-box"><div class="dose-label">When</div><div class="dose-value" style="color:var(--a2);">30 min before bed</div></div>
+    </div>
+    <div class="text-sm mt-8" style="color:var(--a3);">🛒 Pure Encapsulations · Doctor's Best Magnesium Glycinate (Walmart/Amazon)</div>
+    <div class="text-sm mt-4" style="color:var(--red);">⚠️ Start with 200 mg, increase to 400 mg over 1 week to avoid digestive upset.</div>
+  </div>
+</div>
+
+<!-- Final Stack -->
+<div class="card mt-8" style="border-color:#00C89633;background:#00C89608;">
+  <div style="font-weight:800;color:var(--accent);font-size:15px;margin-bottom:14px;">🎯 Your Final Core Stack</div>
+  {% for tier,color,items in [
+    ("🔥 Must Have","#EF4444",["D3+K2","Magnesium Glycinate","B-Complex (methylated)","Ashwagandha KSM-66","Omega-3 Algae","L-Citrulline Malate"]),
+    ("✅ Recommended","#F59E0B",["Zinc Picolinate","Vitamin C","Creatine Monohydrate"]),
+    ("⚡ Optional","#8B949E",["Biotin (hair/skin goal only)"]),
+  ] %}
+  <div style="margin-bottom:14px;">
+    <div style="font-size:12px;font-weight:800;color:{{ color }};text-transform:uppercase;letter-spacing:1px;margin-bottom:8px;">{{ tier }}</div>
+    <div class="stack-grid">
+      {% for item in items %}
+      <span class="stack-pill" style="background:{{ color }}22;color:{{ color }};border-color:{{ color }}33;">{{ item }}</span>
+      {% endfor %}
+    </div>
+  </div>
+  {% endfor %}
+  <div class="text-sm italic text-muted" style="border-top:1px solid var(--border);padding-top:10px;margin-top:6px;">
+    💡 L-Arginine is NOT included. L-Citrulline converts to Arginine more efficiently inside your body. No need for both.
+  </div>
+</div>
+
+<!-- Busy Tips -->
+<div class="section-title mt-24">
+  <h2>⚡ Busy Schedule Tips</h2>
+</div>
+{% for emoji,title,tip in [
+  ("🌅","Morning Power Routine","Wake 30 min earlier. Take Vitamin D + B-Complex + Ashwagandha with your morning black coffee. Eat banana while getting ready."),
+  ("🥤","Sunday Batch Prep","Cook dal, brown rice, chickpeas in bulk Sunday. Portion containers. Heat 2 min all week. Zero daily cooking."),
+  ("💧","Hydration Trick","Visible 1L water bottle on desk. 3L daily. Drink 500 ml before every coffee. Reduces hunger cravings."),
+  ("😴","Sleep = Fat Loss","7–8 hrs mandatory. Poor sleep raises cortisol 30% – blocks ALL fat loss. Magnesium before bed every night."),
+  ("🚿","Cold Shower Finish","30 sec cold water at end of shower. Boosts testosterone, alertness, skin. Hard week 1, effortless after."),
+  ("☕","Coffee Cut-off 1 PM","No coffee after 1 PM. Caffeine half-life is 5–7 hrs. Afternoon coffee = poor sleep = no fat loss."),
+] %}
+<div class="card mb-8" style="display:flex;gap:12px;">
+  <span style="font-size:22px;flex-shrink:0;">{{ emoji }}</span>
+  <div>
+    <div style="font-weight:700;font-size:14px;margin-bottom:4px;">{{ title }}</div>
+    <div class="text-sm text-muted" style="line-height:1.6;">{{ tip }}</div>
+  </div>
+</div>
+{% endfor %}
+{% endblock %}

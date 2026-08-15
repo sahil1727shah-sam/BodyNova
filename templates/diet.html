@@ -1,0 +1,163 @@
+{% extends "base.html" %}
+{% block title %}Diet Guide{% endblock %}
+{% block hero %}
+<div class="hero">
+  <div class="hero-content">
+    <div class="hero-sub">No Meat · No Eggs · Walmart · Sam's · Aldi · Indian Grocery</div>
+    <h1>🥗 Vegetarian Diet Guide</h1>
+    <p>Full day meal plan with Black Coffee schedule for fat loss</p>
+  </div>
+</div>
+{% endblock %}
+
+{% block content %}
+
+<!-- Black Coffee Hero -->
+<div class="coffee-hero">
+  <div style="font-size:36px;margin-bottom:8px;">☕</div>
+  <h3>Black Coffee — Your Secret Fat-Loss Weapon</h3>
+  <p>Boosts metabolism 3–11% · Breaks fat for fuel · Suppresses appetite · Zero calories</p>
+</div>
+
+<!-- Coffee Schedule -->
+<div class="section-title">
+  <h2>☕ Black Coffee Schedule</h2>
+  <p>Integrated into your daily routine for maximum fat-burning benefit</p>
+</div>
+
+<div class="card mb-24">
+{% for time,when,benefit,rule in [
+  ("6:00 AM","Wake-up Coffee #1","Kickstarts metabolism after overnight fast. Takes 30 min to work – perfect timing before workout.","✅ Drink black – no sugar, no milk. Add cinnamon for blood sugar control."),
+  ("Pre-Workout 6:30 AM","Optional 2nd Coffee","Caffeine peaks 45–60 min after drinking. Times perfectly with your 7 AM workout. Boosts fat oxidation by up to 29%.","✅ Only if you need it. Don't stack if you had coffee at 6 AM."),
+  ("Post-Workout 9:00 AM","Skip Coffee","Post-workout is protein absorption window. Coffee can interfere with insulin sensitivity right after training.","⛔ Have protein shake or paneer bhurji instead. No coffee for 1 hr after gym."),
+  ("11:00 AM","Optional Coffee #2","Cortisol drops midmorning – best time for a second coffee. Improves focus for work.","✅ Last coffee of the day if you train mornings. Black only."),
+  ("1:00 PM (max)","Absolute Cut-off","Caffeine half-life is 5–7 hours. 1 PM coffee stays in your system until 8–10 PM, disrupting sleep and killing fat loss.","⛔ No coffee after 1 PM. Switch to green tea or water."),
+] %}
+  <div style="display:flex;gap:14px;align-items:flex-start;padding:14px 0;border-bottom:1px solid var(--border);">
+    <div style="min-width:110px;font-weight:800;font-size:13px;color:var(--coffee);">{{ time }}</div>
+    <div style="flex:1;">
+      <div style="font-weight:700;font-size:14px;margin-bottom:4px;">{{ when }}</div>
+      <div class="text-sm text-muted" style="margin-bottom:6px;">{{ benefit }}</div>
+      <div class="coffee-box">{{ rule }}</div>
+    </div>
+  </div>
+{% endfor %}
+</div>
+
+<!-- Coffee Rules -->
+<div class="card mb-24" style="border-color:#C47B2B33;background:#C47B2B08;">
+  <div style="font-weight:700;color:var(--coffee);font-size:15px;margin-bottom:12px;">☕ Black Coffee Rules for Fat Loss</div>
+  {% for rule in [
+    "Always black – sugar destroys the fat-burning benefit completely",
+    "Best beans: medium or dark roast (less acidic on empty stomach)",
+    "Add a pinch of cinnamon → stabilizes blood sugar, enhances fat burn",
+    "Avoid coffee on an empty stomach if you have acid reflux – eat banana first",
+    "Max 2–3 cups per day total. More = cortisol spike = belly fat storage",
+    "Decaf after 1 PM if you love the taste but want to protect sleep",
+    "Hydrate with 500 ml water BEFORE each coffee – caffeine is dehydrating",
+  ] %}
+  <div style="display:flex;gap:8px;margin-bottom:8px;">
+    <span style="color:var(--coffee);font-weight:700;flex-shrink:0;">☕</span>
+    <span class="text-sm">{{ rule }}</span>
+  </div>
+  {% endfor %}
+</div>
+
+<!-- Full Meal Plan -->
+<div class="section-title">
+  <h2>🥗 Full Day Meal Plan</h2>
+  <p>6 meals · Black coffee integrated · Available at Walmart, Sam's, Aldi, Indian Grocery</p>
+</div>
+
+{% set meals = [
+  ("6:00 AM","Wake Up","☕","#C47B2B","Walmart",
+   ["Black coffee (first cup) – see schedule above","500 ml water immediately on waking","Optional: pinch cinnamon in coffee"],
+   "Metabolism kickstart. Water first, then coffee. No food yet – keeps the overnight fast going 30 more min."),
+  ("6:30–7:00 AM","Pre-Workout","🌅","#00C896","Walmart / Aldi",
+   ["Banana + 2 tbsp almond butter","Oats + chia seeds + mixed berries","Plant-based yogurt + handful almonds"],
+   "Eat 30–45 min before workout. Light carb + protein for sustained energy. Break the fast now."),
+  ("9:00–10:00 AM","Post-Workout","💪","#7C3AED","Indian Grocery / Walmart",
+   ["Plant-based protein shake + banana","Paneer bhurji + 1 whole wheat roti","Tofu scramble + veggies + whole grain toast"],
+   "Within 30 min post-workout. Protein repairs muscle. No coffee for 1 hour after gym."),
+  ("11:00 AM","Mid-Morning","☕","#C47B2B","Any",
+   ["Black coffee (optional 2nd cup)","Green tea if skipping coffee","500 ml water"],
+   "Optional second coffee. Best time – cortisol naturally lower now. Last coffee of the day if morning trainer."),
+  ("12:00–1:00 PM","Lunch","☀️","#F59E0B","Sam's Club / Indian Grocery",
+   ["Dal + brown rice + cucumber tomato salad","Chickpea bowl + quinoa + half avocado","Veggie wrap: hummus + spinach + paneer"],
+   "Largest meal. Complex carbs + protein + healthy fat. Cut-off for coffee at 1 PM maximum."),
+  ("3:00–4:00 PM","Afternoon Snack","🍎","#00C896","Walmart / Indian Grocery",
+   ["Apple + 15 almonds","Roasted makhana (foxnuts)","Hummus + carrot + cucumber sticks"],
+   "Keeps metabolism active. Skipping this causes overeating at dinner. No coffee – green tea OK."),
+  ("7:00–8:00 PM","Dinner","🌙","#7C3AED","Indian Grocery / Walmart",
+   ["Palak paneer + 1 light roti (no rice at night)","Red lentil soup + sautéed vegetables","Tofu stir-fry + broccoli + cauliflower rice"],
+   "Light dinner – high protein, low carb. No rice at night for fat loss. No coffee ever at dinner."),
+  ("9:00–10:00 PM","Before Bed","🌛","#F59E0B","Walmart / Indian Grocery",
+   ["Warm turmeric golden milk (no sugar) ← replaces evening coffee urge","Small bowl of curd / yogurt","Handful walnuts + chamomile tea"],
+   "Muscle recovery and deep sleep. Turmeric milk is your evening coffee substitute – anti-inflammatory and sleep-promoting."),
+] %}
+
+{% for time,label,emoji,color,where,options,note in meals %}
+<div class="card card-accent mb-16" style="border-color:{{ color }}33;">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+    <div style="display:flex;align-items:center;gap:10px;">
+      <span style="font-size:22px;">{{ emoji }}</span>
+      <div>
+        <div style="font-size:11px;color:{{ color }};font-weight:700;letter-spacing:1px;text-transform:uppercase;">{{ time }}</div>
+        <div style="font-weight:700;font-size:15px;">{{ label }}</div>
+      </div>
+    </div>
+    <span class="chip chip-green">{{ where }}</span>
+  </div>
+  {% for opt in options %}
+  <div class="meal-option">
+    <span class="meal-check" style="color:{{ color }};">✓</span>
+    <span class="text-sm">{{ opt }}</span>
+  </div>
+  {% endfor %}
+  <div style="background:{{ color }}11;border:1px solid {{ color }}33;border-radius:8px;padding:7px 12px;color:{{ color }};font-size:13px;margin-top:10px;">📌 {{ note }}</div>
+</div>
+{% endfor %}
+
+<!-- Grocery List -->
+<div class="section-title mt-24">
+  <h2>🛒 Weekly Grocery List</h2>
+  <p>Everything you need – available at Walmart, Sam's Club, Aldi & Indian Grocery</p>
+</div>
+<div class="grocery-grid mb-24">
+{% for cat,items in [
+  ("🟡 Proteins","Paneer · Tofu · Plant-based yogurt · Lentils (dal) · Chickpeas · Black beans · Protein powder"),
+  ("🟠 Complex Carbs","Brown rice · Quinoa · Oats · Whole wheat roti · Sweet potato · Multigrain bread"),
+  ("🟢 Vegetables","Spinach · Broccoli · Bell peppers · Zucchini · Cucumber · Tomatoes · Cauliflower"),
+  ("🔵 Healthy Fats","Almonds · Walnuts · Avocado · Chia seeds · Flaxseeds · Almond butter · Olive oil"),
+  ("🟣 Indian Superfoods","Makhana (foxnuts) · Turmeric · Ginger · Amla powder · Methi seeds · Cumin"),
+  ("🍎 Fruits","Bananas · Mixed berries · Papaya · Pomegranate · Kiwi · Watermelon · Guava"),
+  ("☕ Coffee","Quality dark or medium roast ground coffee · Cinnamon sticks · Green tea bags"),
+] %}
+  <div class="grocery-item">
+    <div class="grocery-cat">{{ cat }}</div>
+    <div class="grocery-list">{{ items }}</div>
+  </div>
+{% endfor %}
+</div>
+
+<!-- Fruits timing -->
+<div class="section-title">
+  <h2>🍎 Best Fruits & Optimal Timing</h2>
+</div>
+{% for fruit,best,why in [
+  ("Banana 🍌","Pre-workout","Quick energy + potassium prevents muscle cramps"),
+  ("Berries 🫐","Breakfast/Snack","High antioxidants, skin glow, low sugar"),
+  ("Papaya 🧡","Morning empty stomach","Digestive enzymes, Vitamin C, skin repair"),
+  ("Pomegranate 🍎","Post-workout","Boosts testosterone, reduces muscle soreness"),
+  ("Watermelon 🍉","Post-workout","Hydration + L-citrulline for blood flow"),
+  ("Avocado 🥑","With lunch","Healthy fats fuel testosterone production"),
+  ("Guava 🍐","Afternoon snack","4× more Vitamin C than orange, great for skin"),
+  ("Kiwi 🥝","Evening","Improves sleep quality via serotonin, skin repair"),
+] %}
+<div style="display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:10px 14px;margin-bottom:8px;flex-wrap:wrap;">
+  <div style="min-width:120px;font-weight:700;font-size:14px;">{{ fruit }}</div>
+  <span class="chip chip-amber">{{ best }}</span>
+  <div class="text-sm text-muted" style="flex:1;">{{ why }}</div>
+</div>
+{% endfor %}
+{% endblock %}
